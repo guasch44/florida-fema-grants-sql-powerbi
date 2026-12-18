@@ -12,11 +12,11 @@ I built this project to see where federal disaster money goes in Florida and how
 | Where the Money Goes | Top 10 counties and recipient types for local subaward dollars |
 | Trends | Monthly obligations with a 12 month forecast |
 
-![Overview](screenshots/01_overview.png)
-![Where the Money Goes](screenshots/02_where_the_money_goes.png)
-![Trends](screenshots/03_trends.png)
+![Overview](01_overview.png)
+![Where the Money Goes](02_where_the_money_goes.png)
+![Trends](03_trends.png)
 
-The full report is in `powerbi/FemaProject.pbix`. Open it in Power BI Desktop to use the slicers and click through the charts.
+The full report is in `FemaProject.pbix`. Open it in Power BI Desktop to use the slicers and click through the charts.
 
 ## Key findings
 
@@ -105,18 +105,15 @@ Any other declaration is grouped as "Other disaster", and awards with no declara
 ## Repository contents
 
 ```
-sql/
-  00_create_database.sql
-  01_create_staging_tables.sql
-  02_load_staging.sql
-  03_clean_and_model.sql
-  04_zip_to_county.sql
-powerbi/
-  FemaProject.pbix
-screenshots/
-  01_overview.png
-  02_where_the_money_goes.png
-  03_trends.png
+00_create_database.sql
+01_create_staging_tables.sql
+02_load_staging.sql
+03_clean_and_model.sql
+04_zip_to_county.sql
+FemaProject.pbix
+01_overview.png
+02_where_the_money_goes.png
+03_trends.png
 README.md
 ```
 
@@ -124,7 +121,7 @@ README.md
 
 1. Download the prime transaction and subaward files for each fiscal year from USAspending.gov, and the Census ZCTA to county file.
 2. Save them in `C:\FemaData\` as `prime_fyYYYY.csv`, `sub_fyYYYY.csv`, and `tab20_zcta520_county20_natl.txt`.
-3. Run the scripts in the `sql` folder in order, starting with `00_create_database.sql`.
+3. Run the SQL scripts in order, from `00_create_database.sql` to `04_zip_to_county.sql`.
 4. Open `FemaProject.pbix` and point the data source at your SQL Server instance.
 
 ## Acknowledgments
